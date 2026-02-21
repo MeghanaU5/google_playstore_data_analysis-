@@ -1,0 +1,77 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fraud & Scam SMS Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body { background: #0f172a; color: #e2e8f0; }
+      .card { border: none; border-radius: 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+      .btn-xl { padding: 0.85rem 1.25rem; font-weight: 600; border-radius: 0.9rem; }
+      .badge { font-size: 1rem; }
+      .fade-in { animation: fadeIn .75s ease-in-out; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);}}
+      a, a:visited { color: #93c5fd; }
+    </style>
+  </head>
+  <body>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card p-4 p-md-5 bg-dark text-light fade-in">
+            <div class="d-flex align-items-center mb-4">
+              <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png" width="48" class="me-3" alt="shield">
+              <div>
+                <h1 class="h3 mb-0">Fraud & Scam SMS Detector</h1>
+                <small class="text-secondary">AI-powered filter for spam & phishing texts</small>
+              </div>
+            </div>
+            <form method="POST" class="mb-4">
+              <label for="message" class="form-label">Paste a message</label>
+              <textarea id="message" name="message" class="form-control bg-secondary text-light" rows="4" placeholder="e.g., 'URGENT: Your account is locked. Verify at http://...'" required>{{ text }}</textarea>
+              <div class="mt-3 d-flex gap-2">
+                <button class="btn btn-primary btn-xl" type="submit">Analyze</button>
+                <a class="btn btn-outline-light btn-xl" href="/">Clear</a>
+              </div>
+            </form>
+
+            {% if prediction %}
+              <div class="alert {% if prediction == 'spam' %}alert-danger{% else %}alert-success{% endif %} fade-in" role="alert">
+                Prediction: <span class="badge {% if prediction == 'spam' %}text-bg-danger{% else %}text-bg-success{% endif %}">{{ prediction|upper }}</span>
+                {% if proba %}
+                <div class="mt-2 small text-secondary">Confidence: {{ (proba*100)|round(2) }}%</div>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <div class="row g-3 mt-4">
+              <div class="col-md-6">
+                <div class="bg-secondary rounded p-3 h-100">
+                  <h2 class="h6">Class Distribution</h2>
+                  <img src="/static/class_distribution.png" class="img-fluid rounded" alt="Class Distribution">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="bg-secondary rounded p-3 h-100">
+                  <h2 class="h6">Confusion Matrix</h2>
+                  <img src="/static/confusion_matrix.png" class="img-fluid rounded" alt="Confusion Matrix">
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 small text-secondary">
+              <p class="mb-1">Tip: The model uses TF‑IDF features with word bigrams and a Logistic Regression classifier.</p>
+              <p class="mb-0">Train your own model: edit <code>data/sms_dataset.csv</code> and run <code>python train_model.py</code>.</p>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="https://github.com/scikit-learn/scikit-learn" target="_blank" class="text-decoration-none">Powered by scikit‑learn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
